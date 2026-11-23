@@ -20,6 +20,7 @@
       # Some day remove, once the legacy `docker_configs` directory is gone.
       safe.directory = lib.mkIf (config.machine_config.instance == "warthog") [
         "/pool/services/docker_configs"
+        "/pool/services/zigbee2mqtt"
       ];
     };
   };

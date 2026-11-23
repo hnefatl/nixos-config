@@ -8,6 +8,10 @@
   };
   sops.secrets."mosquitto/passwords/bms".owner = config.systemd.services.bms.serviceConfig.User;
 
+  # Allow keith to r+w the zigbee2mqqt data directory.
+  users.users.keith.extraGroups = [ "zigbee2mqtt" ];
+  users.users.zigbee2mqtt.homeMode = "770";
+
   services.mosquitto = {
     enable = true;
     listeners = [
