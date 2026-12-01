@@ -3,8 +3,6 @@
   imports = [ ./common.nix ];
 
   boot = {
-    initrd.systemd.enable = true;
-
     loader.systemd-boot = {
       enable = true;
       netbootxyz.enable = true;

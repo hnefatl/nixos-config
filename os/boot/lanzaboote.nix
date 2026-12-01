@@ -13,8 +13,6 @@
   ];
 
   boot = {
-    initrd.systemd.enable = true;
-
     # Replaced by lanzaboote
     loader.systemd-boot.enable = lib.mkForce false;
 
