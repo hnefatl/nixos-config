@@ -21,6 +21,7 @@
       dig
       # Utility scripts
       (pkgs.callPackage ../../scripts/nix-init.nix { inherit pkgs; })
+      (pkgs.callPackage ../../scripts/reenroll-disks-tpm.nix { inherit pkgs; })
     ];
 
     shellAliases = {
