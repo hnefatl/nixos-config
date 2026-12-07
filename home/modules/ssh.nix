@@ -7,7 +7,7 @@
 
     settings = {
       "*" = {
-        addKeysToAgent = "12h";
+        AddKeysToAgent = "12h";
         WarnWeakCrypto = "yes";
       };
 
