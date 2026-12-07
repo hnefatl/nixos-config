@@ -6,7 +6,10 @@
     enableDefaultConfig = false;
 
     settings = {
-      "*".addKeysToAgent = "12h";
+      "*" = {
+        addKeysToAgent = "12h";
+        WarnWeakCrypto = "yes";
+      };
 
       "desktop" = {
         host = "desktop";
