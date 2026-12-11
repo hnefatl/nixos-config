@@ -34,13 +34,6 @@ authentication_backend:
 access_control:
   default_policy: deny
   rules:
-      # Byass authelia for HA. This isn't ideal, but the HA app struggles hard
-      # with redirecting to and from authelia. There's also some false-positive
-      # cached auth stuff that makes testing this hard... We already have 2fa
-      # set up internally to HA, which should be ~okay.
-    - domain: "ha.keith.collister.xyz"
-      policy: bypass
-
       # Let anything on warthog using the FQDN talk to anything else on warthog
       # without needing to authenticate. E.g. glances->influxdb.
     - domain: ["*.keith.collister.xyz"]

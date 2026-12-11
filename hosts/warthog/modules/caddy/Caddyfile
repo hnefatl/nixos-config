@@ -3,6 +3,8 @@
 	servers {
 		trusted_proxies static 10.20.0.1 10.20.10.1 fdf3:685c:acae:10::1 2a01:4b00:bd20:7010::1
 		trusted_proxies_strict
+		# h3 prevents websocket upgrade used by homeassistant android app?
+		protocols h1 h2
 	}
 
 	metrics {
@@ -36,7 +38,26 @@ https://prometheus.warthog.keith.collister.xyz {
 }
 
 https://ha.keith.collister.xyz {
-	reverse_proxy localhost:8123
+	tls {
+		client_auth {
+			mode verify_if_given
+			trust_pool file {
+				pem_file /pool/services/caddy/certs/ha/client-ca.crt
+			}
+		}
+	}
+
+	@has_client_cert expression `{http.request.tls.client.subject} != ""`
+
+	# If client has a valid mTLS client cert, pass straight through to HA (android app).
+	handle @has_client_cert {
+		reverse_proxy localhost:8123
+	}
+	# Otherwise, go via Authelia.
+	handle {
+		import authelia
+		reverse_proxy localhost:8123
+	}
 }
 https://esphome.warthog.keith.collister.xyz {
 	import authelia
