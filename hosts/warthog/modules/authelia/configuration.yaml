@@ -41,17 +41,7 @@ access_control:
       networks:
         - 10.20.1.3/32  # physical server
 
-      # Give stuff on the local network single-factor login for ease-of-use.
-    - domain: ["*.keith.collister.xyz"]
-      policy: one_factor
-      networks:
-        - 10.20.0.0/16
-        - fc00::/7
-        - 2a01:4b00:bd20:7000::/56
-          # VPN
-        - 10.29.0.0/16
-
-      # Everything else (outside the network) needs two-factor.
+      # Require 2FA for any other connections.
     - domain: "*.keith.collister.xyz"
       policy: two_factor
 
