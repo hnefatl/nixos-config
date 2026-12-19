@@ -39,7 +39,9 @@ access_control:
     - domain: ["*.keith.collister.xyz"]
       policy: bypass
       networks:
-        - 10.20.1.3/32  # physical server
+        - 10.20.10.98/32
+        - 2a01:4b00:bd20:7010:230:59ff:fe28:d000/128
+        - fe80::230:59ff:fe28:d000/128
 
       # Require 2FA for any other connections.
     - domain: "*.keith.collister.xyz"
